@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="StudyFlow — простой планировщик учёбы и задач.">
+  <title>StudyFlow — Учебный планировщик</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="app">
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="StudyFlow home"><span class="brand-mark">S</span> StudyFlow</a>
+      <span class="date" id="today"></span>
+    </header>
+
+    <section class="hero">
+      <div>
+        <p class="eyebrow">ТВОЙ ДЕНЬ · ТВОЙ ПРОГРЕСС</p>
+        <h1>Учись спокойно.<br><span>Успевай больше.</span></h1>
+        <p class="subtitle">Собери задачи в одном месте и двигайся к цели шаг за шагом.</p>
+      </div>
+      <div class="progress-card">
+        <div class="progress-heading"><span>Прогресс сегодня</span><strong id="progressText">0%</strong></div>
+        <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+        <p id="progressHint">Добавь первую задачу, чтобы начать.</p>
+      </div>
+    </section>
+
+    <section class="workspace">
+      <div class="section-heading">
+        <div><p class="eyebrow">МОЙ СПИСОК</p><h2>Задачи на сегодня</h2></div>
+        <span class="task-count" id="taskCount">0 задач</span>
+      </div>
+
+      <form id="taskForm" class="add-form">
+        <label class="sr-only" for="taskInput">Название задачи</label>
+        <input id="taskInput" type="text" maxlength="90" placeholder="Например: повторить английские времена…" required>
+        <select id="categoryInput" aria-label="Категория">
+          <option value="Учёба">Учёба</option>
+          <option value="Проект">Проект</option>
+          <option value="Личное">Личное</option>
+        </select>
+        <button type="submit">＋ Добавить</button>
+      </form>
+
+      <div class="filters" role="group" aria-label="Фильтр задач">
+        <button class="filter active" data-filter="all">Все</button>
+        <button class="filter" data-filter="active">В процессе</button>
+        <button class="filter" data-filter="done">Выполнено</button>
+      </div>
+
+      <ul class="task-list" id="taskList" aria-live="polite"></ul>
+      <div class="empty-state" id="emptyState">
+        <div class="empty-icon">✦</div>
+        <h3>Пока здесь тихо</h3>
+        <p>Добавь задачу — и начни свой маленький прогресс.</p>
+      </div>
+    </section>
+
+    <footer>Сделано с фокусом на простоту <span>·</span> StudyFlow</footer>
+  </main>
+  <script src="script.js"></script>
+</body>
+</html>
